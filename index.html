@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hi</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: "Segoe UI", sans-serif;
+            text-align: center;
+            margin-top: 60px;
+            overflow: hidden;
+        }
+
+        h2 {
+            color: #444;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        #ignore {
+            background-color: #f8c8dc;
+            left: 80px;
+            top: 220px;
+        }
+
+        #unblock {
+            background-color: #cde7d8;
+            left: 200px;
+            top: 220px;
+        }
+
+        #musicBtn {
+            background-color: #ddd;
+            left: 110px;
+            top: 300px;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: #ff8fab;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-600px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>What do you want to do?</h2>
+<p id="message"></p>
+
+<button id="ignore">Ignore</button>
+<button id="unblock">Unblock</button>
+<button id="musicBtn" onclick="playMusic()">play music 🎵</button>
+
+<script>
+const text = "im sorry bubu, i love you. please forgive me 💗";
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 50);
+  }
+}
+typeEffect();
+
+// moving ignore button 😏
+const ignoreBtn = document.getElementById("ignore");
+
+ignoreBtn.addEventListener("mouseover", function() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  ignoreBtn.style.left = x + "px";
+  ignoreBtn.style.top = y + "px";
+});
+
+// unblock button
+document.getElementById("unblock").onclick = function() {
+  let answer = confirm("Unblock me?");
+  if (answer) alert("okay… i really appreciate that 💗");
+  else alert("Try again.");
+};
+
+// hearts 💕
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 400);
+
+// music button 🎵
+function playMusic() {
+  window.open("https://audiomack.com/prem-dhillon/song/by-moonlight", "_blank");
+}
+</script>
+
+</body>
+</html>
